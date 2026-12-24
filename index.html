@@ -234,7 +234,87 @@ h1{color:var(--wine)}
   .baby-photo{max-width:330px;width:100%;margin:2px auto 4px}
   .next{padding:20px}
 }
-@media print{body::before{display:none}.baby-photo{box-shadow:none}}
+/* ---- 接种状态：一眼分清 ---- */
+:root{
+  --st-done:#1e7a4f; --st-done-bg:#e2f4e8; --st-done-ink:#145c3a;
+  --st-next:#8e2438; --st-next-bg:#fde3ea; --st-next-ink:#7e2231;
+  --st-todo:#3d6b99; --st-todo-bg:#fdf6ea; --st-todo-ink:#2f5578;
+  --st-skip:#8d7f86; --st-skip-bg:#efe9ec; --st-skip-ink:#6f6068;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --st-done:#2e9e66; --st-done-bg:#173a29; --st-done-ink:#a9e8c6;
+    --st-next:#c94a63; --st-next-bg:#4d2231; --st-next-ink:#ffd3dd;
+    --st-todo:#6ea3cf; --st-todo-bg:#3a332a; --st-todo-ink:#bcd7f2;
+    --st-skip:#9a8a92; --st-skip-bg:#332a30; --st-skip-ink:#c4b4bc;
+  }
+}
+/* 图例 */
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.legend .lg{display:flex;align-items:center;gap:8px;border-radius:14px;padding:8px 12px;
+  font-weight:800;font-size:.95rem;border:2px solid transparent;background:var(--card)}
+.legend .lg .ic{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;font-size:.95rem;font-weight:900;flex:none;line-height:1}
+.legend .lg .num{margin-left:auto;font-size:1.15rem;font-weight:900}
+.legend .lg .num small{font-size:.78rem;font-weight:700;opacity:.75}
+.lg-done{background:var(--st-done-bg);border-color:var(--st-done);color:var(--st-done-ink)}
+.lg-done .ic{background:var(--st-done)}
+.lg-next{background:linear-gradient(135deg,var(--st-next-bg),var(--coral-soft));border-color:var(--st-next);color:var(--st-next-ink);box-shadow:0 6px 16px rgba(142,36,56,.22)}
+.lg-next .ic{background:var(--st-next)}
+.lg-todo{background:var(--st-todo-bg);border-color:var(--st-todo);color:var(--st-todo-ink)}
+.lg-todo .ic{background:var(--st-todo)}
+.lg-skip{background:var(--st-skip-bg);border-color:var(--st-skip);color:var(--st-skip-ink)}
+.lg-skip .ic{background:var(--st-skip)}
+/* 状态徽章 */
+.st-badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;color:#fff;
+  padding:3px 12px;font-size:.84rem;font-weight:900;white-space:nowrap;line-height:1.35}
+.st-badge.st-done{background:var(--st-done)}
+.st-badge.st-next{background:var(--st-next);font-size:1rem;padding:5px 16px;box-shadow:0 5px 14px rgba(142,36,56,.35)}
+.st-badge.st-todo{background:var(--st-todo)}
+.st-badge.st-skip{background:var(--st-skip)}
+/* 卡片状态 */
+.items .item{border-left-width:9px}
+.items .item.is-done{background:linear-gradient(120deg,var(--st-done-bg),var(--card) 78%);
+  border-color:var(--st-done);border-left:9px solid var(--st-done)}
+.items .item.is-todo{background:var(--st-todo-bg);
+  border-color:var(--line);border-left:9px solid var(--st-todo)}
+.items .item.is-next{background:linear-gradient(135deg,var(--st-next-bg) 0%,var(--card) 82%);
+  border:2.5px solid var(--st-next);border-left:12px solid var(--st-next);
+  box-shadow:0 14px 30px rgba(142,36,56,.28);padding:16px 18px}
+.items .item.is-next .nm{font-size:1.18rem}
+.items .item.is-skip{background:var(--st-skip-bg);border-color:var(--st-skip);
+  border-left:9px solid var(--st-skip);opacity:.78;filter:grayscale(.45)}
+.item.is-skip .ds,.item.is-skip .pr{text-decoration:line-through;color:var(--st-skip-ink)}
+.next-count{display:none}
+.item.is-next .next-count{display:inline-flex;margin-top:9px;background:var(--st-next);color:#fff;
+  border-radius:999px;padding:5px 14px;font-weight:900;font-size:.92rem}
+.station.now .card{box-shadow:0 16px 36px rgba(142,36,56,.25);
+  background:linear-gradient(160deg,var(--st-next-bg) 0%,var(--card) 55%)}
+/* 状态按钮按状态配色 */
+.seg{border:2px solid var(--line);background:var(--card);padding:3px;gap:3px}
+.seg button{border-radius:999px;padding:4px 15px}
+.seg button[data-s="todo"]{background:#e7eff7;color:var(--st-todo-ink);box-shadow:inset 0 0 0 1.5px var(--st-todo)}
+.seg button[data-s="done"]{background:var(--st-done-bg);color:var(--st-done-ink);box-shadow:inset 0 0 0 1.5px var(--st-done)}
+.seg button[data-s="skip"]{background:var(--st-skip-bg);color:var(--st-skip-ink);box-shadow:inset 0 0 0 1.5px var(--st-skip)}
+.seg button[aria-pressed="true"][data-s="todo"]{background:var(--st-todo);color:#fff;box-shadow:none}
+.seg button[aria-pressed="true"][data-s="done"]{background:var(--st-done);color:#fff;box-shadow:none}
+.seg button[aria-pressed="true"][data-s="skip"]{background:var(--st-skip);color:#fff;box-shadow:none}
+@media(prefers-color-scheme:dark){
+  .seg button[data-s="todo"]{background:#22364a}
+  .item.is-next .next-count,.st-badge.st-next{background:#a62b44}
+}
+/* 筛选按钮与状态同色 */
+.chip[data-filter="next"][aria-pressed="true"]{background:var(--st-next);border-color:var(--st-next);color:#fff}
+.chip[data-filter="todo"][aria-pressed="true"]{background:var(--st-todo);border-color:var(--st-todo);color:#fff}
+.chip[data-filter="done"][aria-pressed="true"]{background:var(--st-done);border-color:var(--st-done);color:#fff}
+.chip[data-filter="skip"][aria-pressed="true"]{background:var(--st-skip);border-color:var(--st-skip);color:#fff}
+@media(max-width:760px){
+  .legend{grid-template-columns:1fr 1fr}
+  .legend .lg{padding:7px 10px;font-size:.92rem}
+  .items .item.is-next{padding:15px 14px}
+  .seg button{padding:4px 13px}
+}
+@media print{body::before{display:none}.baby-photo{box-shadow:none}.legend{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -266,17 +346,24 @@ h1{color:var(--wine)}
     </aside>
   </header>
 
+  <div class="legend" aria-label="接种状态图例">
+    <div class="lg lg-done"><span class="ic">✓</span>已打<span class="num" id="lgDone">–</span></div>
+    <div class="lg lg-next"><span class="ic">★</span>下一步<span class="num" id="lgNext">–</span></div>
+    <div class="lg lg-todo"><span class="ic">◷</span>待打<span class="num" id="lgTodo">–</span></div>
+    <div class="lg lg-skip"><span class="ic">✕</span>不打<span class="num" id="lgSkip">–</span></div>
+  </div>
+
   <div class="toolbar">
     <div class="filters" role="group" aria-label="筛选疫苗">
       <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+      <button class="chip" data-filter="next" aria-pressed="false">★ 下一步</button>
       <button class="chip" data-filter="free" aria-pressed="false">免费必打</button>
       <button class="chip" data-filter="self" aria-pressed="false">自费</button>
-      <button class="chip" data-filter="todo" aria-pressed="false">待打</button>
-      <button class="chip" data-filter="done" aria-pressed="false">已打</button>
-      <button class="chip" data-filter="skip" aria-pressed="false">不打</button>
-      <span class="counts" id="counts"></span>
+      <button class="chip" data-filter="todo" aria-pressed="false">◷ 待打</button>
+      <button class="chip" data-filter="done" aria-pressed="false">✓ 已打</button>
+      <button class="chip" data-filter="skip" aria-pressed="false">✕ 不打</button>
     </div>
-    <div class="note-session">每针可点「待打 / 已打 / 不打」标记；标记只在本次打开有效，要留底请用下方「复制抢号清单」。</div>
+    <div class="note-session">每针可点「◷ 待打 / ✓ 已打 / ✕ 不打」标记，卡片颜色会立刻跟着变；标记只在本次打开有效，要留底请用下方「复制抢号清单」。</div>
   </div>
 
   <main class="timeline" id="timeline" aria-label="接种时间线"></main>
@@ -433,28 +520,49 @@ STATIONS.forEach(function(st,si){
   html+='<div class="items">';
   st.items.forEach(function(it,ii){
     var idx=state.length; state.push(it.s||"todo");
-    html+='<div class="item" data-idx="'+idx+'" data-tag="'+it.t+'">'
-      +'<div class="nm"><span class="nm-txt">'+it.n+'</span><span class="tag '+it.t+'">'+TAG[it.t]+'</span></div>'
+    html+='<div class="item" data-idx="'+idx+'" data-tag="'+it.t+'" data-date="'+st.date+'">'
+      +'<div class="nm"><span class="st-badge"></span><span class="nm-txt">'+it.n+'</span><span class="tag '+it.t+'">'+TAG[it.t]+'</span></div>'
       +'<div class="ds">'+it.ds+'</div>'
       +(it.pr?'<div class="pr">参考价 '+it.pr+'</div>':"")
+      +'<div><span class="next-count"></span></div>'
       +'<div class="seg" role="group" aria-label="'+it.n+' 状态">'
-      +'<button data-s="todo">待打</button><button data-s="done">已打 ✓</button><button data-s="skip">不打</button></div></div>';
+      +'<button data-s="todo">◷ 待打</button><button data-s="done">✓ 已打</button><button data-s="skip">✕ 不打</button></div></div>';
   });
   html+='</div><p class="empty-st">这一站没有符合筛选的疫苗。</p></div></section>';
 });
 tl.innerHTML=html;
 
 var filter="all";
+var ST_BADGE={done:"✓ 已打",next:"★ 下一步",todo:"◷ 待打",skip:"✕ 不打"};
+function daysUntil(iso){
+  var now=new Date(), today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  return Math.round((d(iso).getTime()-today)/86400000);
+}
 function refresh(){
   var c={todo:0,done:0,skip:0};
+  var nextIdx=state.indexOf("todo"); /* 最近一针待打 = 下一步 */
   document.querySelectorAll(".item").forEach(function(el){
     var idx=+el.dataset.idx, s=state[idx]; c[s]++;
+    var isNext=idx===nextIdx;
     el.classList.toggle("is-done",s==="done");
+    el.classList.toggle("is-todo",s==="todo"&&!isNext);
+    el.classList.toggle("is-next",isNext);
     el.classList.toggle("is-skip",s==="skip");
+    var key=isNext?"next":s;
+    var badge=el.querySelector(".st-badge");
+    badge.className="st-badge st-"+key;
+    badge.textContent=ST_BADGE[key];
+    if(isNext){
+      var dd=daysUntil(el.dataset.date);
+      el.querySelector(".next-count").textContent=fmt(el.dataset.date)+"接种 · "
+        +(dd>0?"距接种还有 "+dd+" 天":(dd===0?"就是今天接种":"已到接种日，尽快确认"));
+    }
     el.querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.s===s?"true":"false");});
     var show=true;
-    if(filter==="free")show=el.dataset.tag==="free";
+    if(filter==="next")show=isNext;
+    else if(filter==="free")show=el.dataset.tag==="free";
     else if(filter==="self")show=["strong","self","wu"].indexOf(el.dataset.tag)>=0;
+    else if(filter==="todo")show=s==="todo"&&!isNext;
     else if(filter!=="all")show=s===filter;
     el.style.display=show?"":"none";
   });
@@ -463,7 +571,11 @@ function refresh(){
     sec.querySelectorAll(".item").forEach(function(el){if(el.style.display!=="none")any=true;});
     sec.querySelector(".empty-st").style.display=any?"none":"block";
   });
-  document.getElementById("counts").innerHTML="已打 <b>"+c.done+"</b> · 待打 <b>"+c.todo+"</b> · 不打 <b>"+c.skip+"</b>";
+  var nextCount=nextIdx>=0?1:0;
+  document.getElementById("lgDone").innerHTML=c.done+"<small> 针</small>";
+  document.getElementById("lgNext").innerHTML=nextCount+"<small> 针</small>";
+  document.getElementById("lgTodo").innerHTML=(c.todo-nextCount)+"<small> 针</small>";
+  document.getElementById("lgSkip").innerHTML=c.skip+"<small> 针</small>";
 }
 tl.addEventListener("click",function(e){
   var b=e.target.closest(".seg button"); if(!b)return;
@@ -505,7 +617,7 @@ document.getElementById("copyBtn").addEventListener("click",function(){
     lines.push("【"+st.m+"】"+fmt(st.date)+(st.end?" – "+fmt(st.end):""));
     st.book.forEach(function(b){lines.push("  "+b.label+"："+fmt(b.date)+(b.end?" – "+fmt(b.end):""));});
     st.items.forEach(function(it){
-      var s=state[i++]; var lab=s==="done"?"已打✓":(s==="skip"?"不打":"待打");
+      var s=state[i]; var lab=s==="done"?"✓已打":(s==="skip"?"✕不打":(i===state.indexOf("todo")?"★下一步":"◷待打")); i++;
       lines.push("  - "+it.n+"（"+TAG[it.t]+"）["+lab+"]");
     });
     lines.push("");
